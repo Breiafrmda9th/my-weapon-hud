@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="weapon-box" class="hidden">
+        <div class="badge" id="status-text">EQUIPPED</div>
+        <div class="weapon-name" id="weapon-name">CARBINE RIFLE</div>
+        <div class="weapon-type" id="weapon-type">ASSAULT RIFLE</div>
+        <div class="timer-bar"><div id="timer-fill"></div></div>
+    </div>
+
+    <script>
+        let hideTimeout;
+        window.addEventListener('message', (event) => {
+            if (event.data.action === 'show') {
+                const box = document.getElementById('weapon-box');
+                const status = document.getElementById('status-text');
+                const name = document.getElementById('weapon-name');
+                const type = document.getElementById('weapon-type');
+                const fill = document.getElementById('timer-fill');
+
+                status.textContent = event.data.status;
+                status.className = 'badge ' + (event.data.status === 'EQUIPPED' ? 'equipped' : 'holstered');
+                name.textContent = event.data.name;
+                type.textContent = event.data.type;
+
+                box.classList.remove('hidden');
+                fill.style.transition = 'none';
+                fill.style.width = '100%';
+                void fill.offsetWidth;
+                fill.style.transition = 'width 3s linear';
+                fill.style.width = '0%';
+
+                clearTimeout(hideTimeout);
+                hideTimeout = setTimeout(() => {
+                    box.classList.add('hidden');
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
